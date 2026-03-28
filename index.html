@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Maker (Static HTML)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <aside class="panel">
+      <h1>Resume Maker</h1>
+      <p class="help">Sirf is `index.html` ko browser me open karein. Koi server required nahi.</p>
+      <button class="btn btn-light mode-toggle" id="modeToggleBtn" type="button">Dark Mode</button>
+
+      <div class="grid2">
+        <label>Full Name<input id="fullName" value="Your Name" /></label>
+        <label>Job Title<input id="title" value="Frontend Developer" /></label>
+      </div>
+
+      <div class="grid2">
+        <label>Email<input id="email" value="you@example.com" /></label>
+        <label>Phone<input id="phone" value="+92 300 0000000" /></label>
+      </div>
+
+      <div class="grid2">
+        <label>Location<input id="location" value="Karachi, Pakistan" /></label>
+        <label>Website<input id="website" value="portfolio.com" /></label>
+      </div>
+
+      <h2>Social Media</h2>
+      <div id="socialList"></div>
+      <button class="btn btn-light" id="addSocialBtn" type="button">+ Add Social Link</button>
+
+      <label>Summary<textarea id="summary" rows="4">Result-driven developer with modern web app experience and strong responsive UI skills.</textarea></label>
+      <label>Skills (comma separated)<input id="skills" value="HTML, CSS, JavaScript, React, Git, Responsive Design" /></label>
+
+      <h2>Experience</h2>
+      <div class="card">
+        <div class="grid2">
+          <label>Company<input id="expCompany" value="ABC Software House" /></label>
+          <label>Role<input id="expRole" value="Frontend Developer" /></label>
+        </div>
+        <label>Period<input id="expPeriod" value="2023 - Present" /></label>
+        <label>Points (new line per point)<textarea id="expPoints" rows="4">Built reusable UI components.
+Improved mobile responsiveness.
+Collaborated with backend for API integration.</textarea></label>
+      </div>
+
+      <h2>Education</h2>
+      <div class="card">
+        <div class="grid2">
+          <label>School<input id="eduSchool" value="University Name" /></label>
+          <label>Degree<input id="eduDegree" value="BS Computer Science" /></label>
+        </div>
+        <label>Period<input id="eduPeriod" value="2019 - 2023" /></label>
+      </div>
+
+      <h2>Project</h2>
+      <div class="card">
+        <label>Project Name<input id="projName" value="Resume Builder" /></label>
+        <label>Description<textarea id="projDesc" rows="3">A multi-theme resume maker that works in browser and supports print-to-PDF.</textarea></label>
+      </div>
+
+      <h2>Themes (12)</h2>
+      <div id="themeList" class="themes"></div>
+
+      <h2>Custom Sections</h2>
+      <div id="customSectionList"></div>
+      <button class="btn btn-light" id="addSectionBtn" type="button">+ Add Section</button>
+
+      <button class="btn btn-dark" id="downloadBtn" type="button">Download / Save PDF</button>
+      <button class="btn btn-light" id="resetBtn" type="button">Reset Demo Data</button>
+    </aside>
+
+    <main class="preview-wrap">
+      <article id="resume" class="layout-classic">
+        <header id="resumeHeader">
+          <h1 id="pvName"></h1>
+          <p class="title" id="pvTitle"></p>
+          <p class="meta" id="pvMeta"></p>
+        </header>
+
+        <section id="profile"><h3>Profile</h3><p id="pvSummary"></p></section>
+        <section id="socialPreviewSection"><h3>Social Media</h3><ul id="pvSocial" class="chips"></ul></section>
+        <section id="skills"><h3>Skills</h3><ul id="pvSkills" class="chips"></ul></section>
+        <section id="experience"><h3>Experience</h3><div id="pvExperience"></div></section>
+        <section id="education"><h3>Education</h3><div id="pvEducation"></div></section>
+        <section id="projects"><h3>Projects</h3><div id="pvProjects"></div></section>
+        <div id="pvCustomSections"></div>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
