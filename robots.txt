@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hotak-script.github.io/Resume-Maker/sitemap.xml
